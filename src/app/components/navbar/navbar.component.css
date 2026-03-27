@@ -1,0 +1,22 @@
+.navbar { background: transparent; }
+.navbar.scrolled {
+  background: rgba(5,5,7,.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(139,92,246,.1);
+}
+
+.logo-sigil { filter: drop-shadow(0 0 8px rgba(217,70,239,.3)); }
+
+@keyframes drawLogo { to { stroke-dashoffset: 0; } }
+@keyframes pulseDot {
+  0%,100% { r: 4; opacity:.7; }
+  50%      { r: 5; opacity:1; }
+}
+
+.mobile-menu {
+  max-height:0; overflow:hidden;
+  transition: max-height .5s cubic-bezier(.4,0,.2,1);
+  background: rgba(5,5,7,.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(139,92,246,.1);
+}
+.mobile-menu.open { max-height: 500px; }

@@ -1,0 +1,39 @@
+.avatar-container { position:relative; }
+.avatar-inner {
+  background:linear-gradient(135deg,var(--surface),var(--muted));
+  border:1px solid rgba(139,92,246,.2);
+}
+.avatar-ring {
+  position:absolute; border-radius:50%;
+  border:1px solid rgba(139,92,246,.15);
+  animation:ringPulse 4s ease-in-out infinite;
+}
+.ring-1 { inset:-12px; animation-delay:0s; }
+.ring-2 { inset:-24px; animation-delay:-2s; opacity:.5; }
+@keyframes ringPulse { 0%,100%{opacity:.15;transform:scale(1)} 50%{opacity:.4;transform:scale(1.02)} }
+
+.info-row { display:flex; justify-content:space-between; align-items:center; }
+.value-card { transition:transform .3s,border-color .3s; }
+.value-card:hover { transform:translateY(-4px); border-color:rgba(139,92,246,.4) !important; }
+.expo-card { transition:transform .3s; }
+.expo-card:hover { transform:translateX(6px); }
+
+/* Timeline */
+.timeline-item { position:relative; }
+.tl-dot {
+  position:absolute; left:-34px; top:6px;
+  width:10px; height:10px; border-radius:50%;
+  border:1px solid rgba(139,92,246,.5);
+  background:var(--void);
+}
+.tl-dot-active {
+  border-color:var(--art-magenta);
+  background:var(--art-magenta);
+  box-shadow:0 0 12px rgba(217,70,239,.5);
+}
+
+/* Skill rows are always visible — no reveal needed */
+.skill-row {
+  opacity: 1;
+  transform: none;
+}

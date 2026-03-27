@@ -1,0 +1,43 @@
+<footer class="relative bg-deep border-t border-border2/40 py-14">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="divider mb-12 opacity-30"></div>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="text-center md:text-left">
+        <span class="font-display text-xl font-bold tracking-[.25em] text-light">
+          NIK<span class="text-gradient">.</span>
+        </span>
+        <p class="font-mono text-xs text-smoke mt-2 tracking-widest">
+          THUMBNAIL DESIGNER — ROMANIA 🇷🇴
+        </p>
+      </div>
+      <div class="hidden md:flex gap-8">
+        <a routerLink="/"         class="nav-link">Home</a>
+        <a routerLink="/about"    class="nav-link">About</a>
+        <a routerLink="/projects" class="nav-link">Portfolio</a>
+        <a routerLink="/contact"  class="nav-link">Contact</a>
+      </div>
+      <div class="flex gap-3">
+        <a *ngFor="let s of socials" [href]="s.url" target="_blank"
+           class="social-btn cursor-none" [attr.aria-label]="s.label">
+          <svg *ngIf="s.icon==='youtube'" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <svg *ngIf="s.icon==='twitter'" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <svg *ngIf="s.icon==='instagram'" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <svg *ngIf="s.icon==='behance'" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029H23.726zm-7.518-4h4.463c-.015-.752-.289-2.655-2.22-2.655-1.831 0-2.14 1.438-2.243 2.655zM7.184 11.011c1.563-.364 2.467-1.257 2.467-2.968 0-1.549-.878-3.043-3.846-3.043H0v10h5.953c3.848 0 4.491-1.787 4.491-3.363 0-1.567-.862-2.394-3.26-2.626zm-4.53-3.82h2.822c1.274 0 1.721.521 1.721 1.31 0 .85-.525 1.363-1.721 1.363H2.654V7.191zm2.822 6.742H2.654v-2.924h2.764c1.299 0 1.897.558 1.897 1.484 0 .944-.638 1.44-1.839 1.44z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="mt-10 text-center">
+      <p class="font-mono text-xs text-smoke/30 tracking-widest">
+        © {{ year }} Nik. Thumbnail Designer from Romania 🇷🇴 — Built with Angular 15 + Tailwind CSS.
+      </p>
+    </div>
+  </div>
+</footer>

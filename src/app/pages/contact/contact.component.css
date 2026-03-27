@@ -1,0 +1,64 @@
+.form-lbl {
+  display:block;
+  font-family:'Space Mono',monospace; font-size:.65rem;
+  letter-spacing:.15em; text-transform:uppercase;
+  color:rgba(152,152,168,.6); margin-bottom:8px;
+}
+
+.art-select {
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%236b6b80' viewBox='0 0 24 24'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center;
+  cursor:none;
+}
+.art-select option { background:var(--surface); color:var(--light); }
+
+.budget-btn {
+  font-family:'Space Mono',monospace; font-size:.65rem;
+  letter-spacing:.08em; padding:8px 14px;
+  color:var(--smoke); border:1px solid var(--border);
+  background:transparent;
+  transition:all .3s;
+  clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
+}
+.budget-btn:hover { color:var(--art-violet); border-color:rgba(139,92,246,.4); }
+.budget-btn.selected {
+  background:rgba(139,92,246,.15);
+  color:var(--art-violet-light,#a78bfa);
+  border-color:rgba(139,92,246,.5);
+}
+
+.contact-tile {
+  display:flex; align-items:center; gap:14px; padding:16px 20px;
+  transition:transform .3s;
+}
+.contact-tile:hover { transform:translateX(5px); }
+
+.icon-wrap {
+  width:36px; height:36px; border:1px solid rgba(139,92,246,.2);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--art-violet); flex-shrink:0;
+}
+
+.faq-item { background:var(--surface); }
+.faq-btn { background:none; border:none; cursor:none; }
+.faq-body { max-height:0; overflow:hidden; transition:max-height .4s cubic-bezier(.4,0,.2,1); }
+.faq-body.open { max-height:200px; }
+
+.preview-live { animation:fadeUp .4s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:none} }
+
+button[disabled] { opacity:.55; cursor:not-allowed; }
+
+/* Preview card — smooth fade instead of instant *ngIf toggle */
+.preview-live {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+.preview-live.preview-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}

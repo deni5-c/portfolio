@@ -1,0 +1,215 @@
+<!-- ─── HERO ─── -->
+<section class="hero-section relative min-h-screen flex items-center overflow-hidden noise">
+  <canvas #heroCanvas id="hero-canvas"></canvas>
+  <div class="orb absolute w-96 h-96 top-1/4 right-1/5" style="background:radial-gradient(circle,#8b5cf6,transparent)"></div>
+  <div class="orb absolute w-72 h-72 bottom-1/4 left-1/6" style="background:radial-gradient(circle,#d946ef,transparent);animation-delay:-4s"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-24 w-full">
+    <div class="max-w-5xl">
+
+      <!-- Badges -->
+      <div class="flex flex-wrap items-center gap-3 mb-10 reveal">
+        <span class="badge-pill">🇷🇴 Romania</span>
+        <span class="badge-pill">17 years old</span>
+        <span class="badge-pill badge-active">
+          <span class="w-1.5 h-1.5 rounded-full bg-art-cyan animate-pulse inline-block mr-1.5"></span>
+          Available for projects
+        </span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="font-display leading-[1.05] mb-8">
+        <span class="block text-fog text-base font-light tracking-[.4em] mb-4 reveal">THUMBNAIL DESIGNER</span>
+        <span class="block text-light reveal delay-100"
+              style="font-size:clamp(3rem,9vw,7.5rem);font-weight:900;letter-spacing:-.02em">NIK</span>
+        <span class="block text-gradient reveal delay-200"
+              style="font-size:clamp(1.5rem,4vw,3rem);font-weight:300;letter-spacing:.05em">
+          makes thumbnails that get clicked.
+        </span>
+      </h1>
+
+      <!-- Typewriter -->
+      <div class="flex items-center gap-2 mb-10 reveal delay-300">
+        <span class="text-smoke font-mono text-sm">~/</span>
+        <span class="font-mono text-sm text-art-violet cursor-blink tracking-wider">{{ typedText }}</span>
+      </div>
+
+      <!-- Pitch -->
+      <p class="text-fog text-lg leading-relaxed max-w-2xl mb-12 reveal delay-400">
+        At <span class="text-light font-medium">17</span>, I have
+        <span class="text-light font-medium">5 years</span> of thumbnail design experience and
+        <span class="text-light font-medium">3 years</span> working with international YouTubers.
+        I've generated over <span class="text-gradient font-bold">50M views</span> through thumbnails that convert.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-4 reveal delay-500">
+        <button class="btn-primary" (click)="go('/projects')">See My Work</button>
+        <button class="btn-outline" (click)="go('/contact')">Hire Me</button>
+      </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 reveal delay-500">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="overflow-hidden py-5 border-y" style="border-color:rgba(139,92,246,.15)">
+  <div class="flex">
+    <span class="strip-scroll font-display text-xs font-light tracking-[.4em] text-smoke/40 uppercase">
+      <span *ngFor="let w of stripWords" class="mr-16">{{ w }} <span class="text-art-violet">✦</span></span>
+      <span *ngFor="let w of stripWords" class="mr-16">{{ w }} <span class="text-art-magenta">✦</span></span>
+    </span>
+  </div>
+</div>
+
+<!-- ─── STATS ─── -->
+<section class="py-20 border-b" style="border-color:rgba(139,92,246,.1)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div *ngFor="let s of statItems; let i=index" class="text-center reveal"
+           [class.delay-100]="i===1" [class.delay-200]="i===2" [class.delay-300]="i===3">
+        <div class="stat-num">{{ s.value }}</div>
+        <div class="font-mono text-xs text-smoke/50 tracking-widest uppercase mt-2">{{ s.label }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURED WORK ─── -->
+<section class="py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="flex items-end justify-between mb-16">
+      <div class="reveal">
+        <span class="font-mono text-xs text-art-violet tracking-widest">02. Work</span>
+        <h2 class="font-display text-5xl font-light text-light mt-3 leading-tight">
+          Selected<br><em class="font-serif italic text-gradient not-italic">Thumbnails</em>
+        </h2>
+      </div>
+      <button class="hidden md:block btn-outline reveal delay-100" (click)="go('/projects')">
+        All work →
+      </button>
+    </div>
+
+    <div class="featured-grid">
+      <div *ngFor="let art of featured; trackBy:track; let i=index"
+           class="artwork-card reveal"
+           [class.delay-100]="i===1" [class.delay-200]="i===2" [class.featured-hero]="i===0">
+        <div class="h-px" [style.background]="'linear-gradient(90deg,'+art.color+',transparent)'"></div>
+
+        <div class="artwork-thumb thumb-16-9" [style.background]="artBg(art.color)">
+          <svg class="w-full h-full" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient [attr.id]="'rg'+art.id" cx="30%" cy="40%" r="70%">
+                <stop offset="0%" [attr.stop-color]="art.color" stop-opacity=".5"/>
+                <stop offset="100%" stop-color="#050507" stop-opacity=".98"/>
+              </radialGradient>
+            </defs>
+            <rect width="640" height="360" fill="#0d0d12"/>
+            <rect width="640" height="360" [attr.fill]="'url(#rg'+art.id+')'"/>
+            <rect x="20" y="20" width="280" height="320" rx="4" [attr.fill]="art.color" opacity=".06"/>
+            <polygon [attr.points]="'60,80 200,'+(160+i*20)+' 60,'+(240+i*20)" [attr.fill]="art.color" opacity=".15"/>
+            <text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle"
+                  font-family="Unbounded" font-size="72" font-weight="900" [attr.fill]="art.color" opacity=".2">
+              {{ art.title.charAt(0) }}
+            </text>
+            <rect x="0" y="280" width="640" height="80" fill="rgba(0,0,0,.7)"/>
+            <text x="20" y="318" font-family="Unbounded" font-size="14" font-weight="700" fill="white" opacity=".9">{{ art.title }}</text>
+            <text x="20" y="340" font-family="Space Mono" font-size="10" [attr.fill]="art.color" opacity=".7">{{ art.medium }} · {{ art.year }}</text>
+          </svg>
+          <div class="card-overlay">
+            <div class="w-full">
+              <div class="font-mono text-xs text-fog/70 tracking-widest mb-1">{{ art.series }}</div>
+              <h3 class="font-display text-lg font-bold text-light">{{ art.title }}</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-display text-base font-bold text-light">{{ art.title }}</h3>
+              <span class="font-mono text-xs" [style.color]="art.color">{{ art.series }}</span>
+            </div>
+            <a *ngIf="art.behanceUrl" [href]="art.behanceUrl" target="_blank" class="ext-link cursor-none">Behance</a>
+          </div>
+          <p class="text-fog text-xs leading-relaxed mb-4 line-clamp-2">{{ art.description }}</p>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let t of art.tags" class="art-tag">{{ t }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 text-center md:hidden">
+      <button class="btn-outline" (click)="go('/projects')">All work →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT SNIPPET ─── -->
+<section class="py-28 relative overflow-hidden" style="background:var(--deep)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <span class="font-mono text-xs text-art-violet tracking-widest reveal">03. About</span>
+        <h2 class="font-display text-5xl font-light text-light mt-3 mb-8 leading-tight reveal delay-100">
+          Thumbnails that<br>
+          <span class="font-serif italic text-gradient" style="-webkit-text-fill-color:transparent">sell clicks</span>
+        </h2>
+        <p class="text-fog leading-relaxed mb-6 reveal delay-200">
+          I started making thumbnails at <strong class="text-light">12 years old</strong> for small channels and learned everything about visual psychology and CTR. Today, at 17, I work with
+          <strong class="text-light">YouTubers with millions of subscribers</strong> from around the world.
+        </p>
+        <p class="text-fog leading-relaxed mb-10 reveal delay-300">
+          I don't make "pretty" thumbnails — I make thumbnails that
+          <strong class="text-light">get clicked</strong>. The difference matters.
+        </p>
+        <button class="btn-primary reveal delay-400" (click)="go('/about')">My story →</button>
+      </div>
+
+      <div class="flex justify-center reveal-right">
+        <div class="artist-badge relative w-72 h-72">
+          <svg viewBox="0 0 288 288" class="w-full h-full">
+            <defs>
+              <linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="50%" stop-color="#d946ef"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <circle cx="144" cy="144" r="130" fill="none" stroke="url(#badgeGrad)" stroke-width=".5" stroke-dasharray="8 4"
+                    style="transform-origin:144px 144px;animation:rotateSvg 20s linear infinite"/>
+            <circle cx="144" cy="144" r="100" fill="none" stroke="rgba(217,70,239,.2)" stroke-width="1"
+                    style="transform-origin:144px 144px;animation:rotateSvg 15s linear infinite reverse"/>
+            <circle cx="144" cy="144" r="70" fill="rgba(139,92,246,.08)" stroke="rgba(139,92,246,.3)" stroke-width="1"/>
+            <text x="144" y="128" text-anchor="middle" font-family="Unbounded" font-size="28" font-weight="900" fill="#f5f5fa" opacity=".95">NIK</text>
+            <text x="144" y="152" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#9898a8" letter-spacing="3">THUMBNAIL</text>
+            <text x="144" y="168" text-anchor="middle" font-family="Space Mono" font-size="9" fill="#9898a8" letter-spacing="3">DESIGNER</text>
+            <circle cx="144" cy="14" r="4" fill="#d946ef" style="transform-origin:144px 144px;animation:rotateSvg 8s linear infinite"/>
+            <circle cx="274" cy="144" r="3" fill="#8b5cf6" style="transform-origin:144px 144px;animation:rotateSvg 12s linear infinite reverse"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="py-24">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <div class="reveal">
+      <span class="font-mono text-xs text-art-magenta tracking-widest">04. Let's Work</span>
+      <h2 class="font-display font-bold text-light mt-4 mb-6 leading-tight"
+          style="font-size:clamp(2.5rem,6vw,4.5rem)">
+        Want a higher<br><span class="text-gradient">CTR?</span>
+      </h2>
+      <p class="text-fog mb-10 max-w-lg mx-auto">
+        Send me a message and let's talk about how I can improve your thumbnails.
+        I reply within 24 hours.
+      </p>
+      <button class="btn-primary" (click)="go('/contact')">Start a collaboration</button>
+    </div>
+  </div>
+</section>

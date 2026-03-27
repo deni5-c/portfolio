@@ -1,0 +1,173 @@
+<!-- Header -->
+<section class="pt-32 pb-16 border-b" style="border-color:rgba(139,92,246,.1)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="reveal">
+      <span class="font-mono text-xs text-art-violet tracking-widest">01. My Story</span>
+      <h1 class="font-display font-light text-light mt-4 leading-none"
+          style="font-size:clamp(3.5rem,9vw,7rem)">
+        Who is<br><span class="text-gradient font-black">NIK?</span>
+      </h1>
+    </div>
+  </div>
+</section>
+
+<!-- Bio -->
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid lg:grid-cols-5 gap-16">
+
+      <!-- Avatar + info card -->
+      <div class="lg:col-span-2 reveal-left">
+        <div class="avatar-container relative w-64 h-64 mx-auto lg:mx-0 mb-8">
+          <div class="avatar-inner w-full h-full flex items-center justify-center">
+            <span class="font-display text-8xl font-black text-gradient">N</span>
+          </div>
+          <div class="avatar-ring ring-1"></div>
+          <div class="avatar-ring ring-2"></div>
+        </div>
+        <div class="info-card space-y-4 p-6" style="background:var(--surface);border:1px solid var(--border)">
+          <div class="info-row">
+            <span class="font-mono text-xs text-smoke/50 tracking-widest">Age</span>
+            <span class="font-mono text-xs text-light">17 years old 🇷🇴</span>
+          </div>
+          <div class="divider"></div>
+          <div class="info-row">
+            <span class="font-mono text-xs text-smoke/50 tracking-widest">Experience</span>
+            <span class="font-mono text-xs text-light">5 years in thumbnail design</span>
+          </div>
+          <div class="divider"></div>
+          <div class="info-row">
+            <span class="font-mono text-xs text-smoke/50 tracking-widest">International</span>
+            <span class="font-mono text-xs text-light">3 years with global YouTubers</span>
+          </div>
+          <div class="divider"></div>
+          <div class="info-row">
+            <span class="font-mono text-xs text-smoke/50 tracking-widest">Status</span>
+            <span class="font-mono text-xs text-art-cyan flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-art-cyan animate-pulse"></span>
+              Available now
+            </span>
+          </div>
+          <div class="divider"></div>
+          <div class="info-row">
+            <span class="font-mono text-xs text-smoke/50 tracking-widest">Email</span>
+            <span class="font-mono text-xs text-art-violet">nik@thumbnails.ro</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="lg:col-span-3 space-y-6">
+        <blockquote class="font-serif italic text-2xl text-fog/90 leading-relaxed border-l-2 pl-6 reveal"
+                    style="border-color:var(--art-violet)">
+          "A good thumbnail isn't about design — it's about psychology."
+        </blockquote>
+        <p class="text-fog leading-relaxed reveal delay-100">
+          I started in 2019, at 12 years old, when a friend asked me to make a thumbnail for his small
+          Minecraft channel. I spent 4 hours in Photoshop and realized I loved creating images that grab
+          attention in a fraction of a second.
+        </p>
+        <p class="text-fog leading-relaxed reveal delay-200">
+          Over the following years I learned everything about design, color psychology, composition theory
+          and most importantly — what makes a person click on one video and not another.
+          The answer is never "because it looks pretty."
+        </p>
+        <p class="text-fog leading-relaxed reveal delay-300">
+          Now, at 17, I've delivered over <strong class="text-light">120 thumbnails</strong> to creators
+          from the UK, US, Canada and Europe. Average CTR of <strong class="text-light">11.8%</strong> —
+          nearly 3x the YouTube platform average.
+        </p>
+        <div class="grid grid-cols-2 gap-4 pt-4 reveal delay-400">
+          <div *ngFor="let v of values" class="value-card p-5"
+               style="background:var(--surface);border:1px solid var(--border)">
+            <div class="text-xl mb-2">{{ v.icon }}</div>
+            <div class="font-mono text-xs text-art-violet tracking-widest uppercase mb-1">{{ v.label }}</div>
+            <div class="text-fog text-sm">{{ v.desc }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="py-24" style="background:var(--deep)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="mb-12 reveal">
+      <span class="font-mono text-xs text-art-violet tracking-widest">02. Journey</span>
+      <h2 class="font-display text-4xl font-light text-light mt-3">5 Years of Thumbnails</h2>
+    </div>
+    <div class="relative pl-8 border-l" style="border-color:rgba(139,92,246,.2)">
+      <div *ngFor="let t of timeline; trackBy:trackTl; let i=index"
+           class="timeline-item mb-10 reveal"
+           [class.delay-100]="i===1" [class.delay-200]="i===2"
+           [class.delay-300]="i===3" [class.delay-400]="i===4">
+        <div class="tl-dot" [class.tl-dot-active]="i===timeline.length-1"></div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 mb-2">
+          <span class="font-display text-lg font-bold text-gradient">{{ t.year }}</span>
+          <span class="font-mono text-xs text-smoke/50 tracking-widest">— {{ t.age }}</span>
+          <span class="font-mono text-xs text-art-violet tracking-widest ml-auto hidden sm:block">{{ t.title }}</span>
+        </div>
+        <div class="font-mono text-xs text-art-violet tracking-widest mb-2 sm:hidden">{{ t.title }}</div>
+        <p class="text-fog text-sm leading-relaxed">{{ t.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="mb-12 reveal">
+      <span class="font-mono text-xs text-art-violet tracking-widest">03. Skills</span>
+      <h2 class="font-display text-4xl font-light text-light mt-3">What I Do</h2>
+    </div>
+    <div class="flex flex-wrap gap-3 mb-10 reveal delay-100">
+      <button *ngFor="let tab of tabs" class="art-tag cursor-none"
+              [class.active]="activeTab === tab.key" (click)="setTab(tab.key)">
+        {{ tab.label }}
+      </button>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div *ngFor="let t of filtered; trackBy:track; let i=index"
+           class="skill-row">
+        <div class="flex justify-between mb-3">
+          <span class="font-mono text-sm text-light">{{ t.name }}</span>
+          <span class="font-mono text-xs text-art-violet/60">{{ t.level }}%</span>
+        </div>
+        <div class="w-full h-px bg-border2">
+          <div class="skill-bar-fill" [style.width.%]="t.level"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Collaborations -->
+<section class="py-24" style="background:var(--deep)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="mb-12 reveal">
+      <span class="font-mono text-xs text-art-violet tracking-widest">04. Collaborations</span>
+      <h2 class="font-display text-4xl font-light text-light mt-3">Who I've Worked With</h2>
+    </div>
+    <div class="space-y-6">
+      <div *ngFor="let ex of exhibitions; trackBy:trackExp; let i=index"
+           class="expo-card reveal"
+           [class.delay-100]="i===1" [class.delay-200]="i===2" [class.delay-300]="i===3">
+        <div class="p-8" style="background:var(--surface);border:1px solid var(--border)">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-display text-xl font-bold text-light">{{ ex.name }}</h3>
+              <span class="font-mono text-xs text-fog">{{ ex.location }}</span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="font-mono text-xs text-smoke/50">{{ ex.year }}</span>
+              <span class="badge-type font-mono" [ngClass]="badgeClass(ex.type)">{{ badgeLabel(ex.type) }}</span>
+            </div>
+          </div>
+          <p class="text-fog text-sm leading-relaxed">{{ ex.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

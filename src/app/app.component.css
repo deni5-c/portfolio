@@ -1,0 +1,8 @@
+/* The route host must be RELATIVE so that absolute-positioned
+   entering/leaving pages are contained inside it, not the viewport.
+   min-height keeps the footer from jumping up during the transition. */
+.route-host {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}

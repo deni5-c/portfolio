@@ -1,0 +1,124 @@
+<!-- Header -->
+<section class="pt-32 pb-16 border-b" style="border-color:rgba(139,92,246,.1)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="reveal">
+      <span class="font-mono text-xs text-art-violet tracking-widest">03. Portfolio</span>
+      <h1 class="font-display font-light text-light mt-4 leading-none"
+          style="font-size:clamp(3.5rem,9vw,7rem)">
+        All My<br><span class="text-gradient font-black">Work</span>
+      </h1>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky filters -->
+<section class="py-6 border-b sticky top-16 lg:top-20 z-30"
+         style="background:rgba(5,5,7,.95);backdrop-filter:blur(20px);border-color:rgba(139,92,246,.1)">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+
+      <!-- Series filter buttons -->
+      <div class="flex flex-wrap gap-2">
+        <button class="art-tag cursor-none"
+                [class.active]="activeSeries === 'all'"
+                (click)="filterSeries('all')">
+          All
+        </button>
+        <button *ngFor="let s of seriesList"
+                class="art-tag cursor-none"
+                [class.active]="activeSeries === s"
+                (click)="filterSeries(s)">
+          {{ s }}
+        </button>
+      </div>
+
+      <!-- Search -->
+      <div class="relative shrink-0">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 text-smoke/40"
+             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input type="text" class="search-art pl-9" placeholder="Search thumbnails..."
+               [(ngModel)]="searchQuery" (ngModelChange)="onSearch()">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="mb-8 reveal">
+      <span class="font-mono text-xs text-smoke/40 tracking-widest">
+        {{ filtered.length }} thumbnail{{ filtered.length !== 1 ? 's' : '' }} found
+      </span>
+    </div>
+
+    <div *ngIf="filtered.length===0" class="text-center py-20">
+      <div class="font-display text-5xl text-smoke/20 mb-4">∅</div>
+      <p class="font-mono text-xs text-smoke/40 tracking-widest">No thumbnails found</p>
+    </div>
+
+    <div class="gallery-grid" [@gridAnim]="filtered.length">
+      <div *ngFor="let art of filtered; trackBy:track; let i=index" class="artwork-card group">
+        <div class="h-px" [style.background]="'linear-gradient(90deg,'+art.color+',transparent)'"></div>
+
+        <!-- 16:9 thumbnail preview -->
+        <div class="artwork-thumb" style="aspect-ratio:16/9" [style.background]="artBg(art.color)">
+          <svg class="w-full h-full" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient [attr.id]="'g'+art.id" cx="30%" cy="40%" r="70%">
+                <stop offset="0%" [attr.stop-color]="art.color" stop-opacity=".5"/>
+                <stop offset="100%" stop-color="#050507" stop-opacity=".98"/>
+              </radialGradient>
+            </defs>
+            <rect width="640" height="360" fill="#0d0d12"/>
+            <rect width="640" height="360" [attr.fill]="'url(#g'+art.id+')'"/>
+            <polygon [attr.points]="polyPoints(i)" [attr.fill]="art.color" opacity=".12"/>
+            <text x="50%" y="48%" text-anchor="middle" dominant-baseline="middle"
+                  font-family="Unbounded" font-size="68" font-weight="900"
+                  [attr.fill]="art.color" opacity=".2">{{ art.title.charAt(0) }}</text>
+            <rect x="0" y="280" width="640" height="80" fill="rgba(0,0,0,.75)"/>
+            <text x="20" y="315" font-family="Unbounded" font-size="13" font-weight="700" fill="white" opacity=".9">{{ art.title }}</text>
+            <text x="20" y="337" font-family="Space Mono" font-size="9" [attr.fill]="art.color" opacity=".7">{{ art.medium }} · {{ art.year }}</text>
+          </svg>
+          <div class="card-overlay">
+            <div class="w-full">
+              <div class="flex justify-between items-end">
+                <div>
+                  <div class="font-mono text-xs text-fog/70 tracking-widest mb-1">{{ art.series }}</div>
+                  <h3 class="font-display text-lg font-bold text-light">{{ art.title }}</h3>
+                </div>
+                <div class="flex gap-2">
+                  <a *ngIf="art.artstationUrl" [href]="art.artstationUrl" target="_blank" class="overlay-btn cursor-none">AS</a>
+                  <a *ngIf="art.behanceUrl" [href]="art.behanceUrl" target="_blank" class="overlay-btn cursor-none">Be</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <h3 class="font-display text-base font-bold text-light group-hover:text-art-violet transition-colors duration-300">
+                {{ art.title }}
+              </h3>
+              <span class="font-mono text-xs" [style.color]="art.color">{{ art.medium }}</span>
+            </div>
+            <span class="font-mono text-xs text-smoke/40 shrink-0 ml-2">{{ art.year }}</span>
+          </div>
+          <p class="text-fog text-xs leading-relaxed mb-4 line-clamp-2">{{ art.description }}</p>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            <span *ngFor="let t of art.tags" class="art-tag text-xs py-1">{{ t }}</span>
+          </div>
+          <div *ngIf="art.series" class="font-mono text-xs text-art-magenta/60 tracking-widest border-t pt-3"
+               style="border-color:rgba(42,42,56,.8)">
+            Series: {{ art.series }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<app-navbar></app-navbar>
+
+<div class="route-host" [@routeAnimations]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
+</div>
+
+<app-footer></app-footer>
